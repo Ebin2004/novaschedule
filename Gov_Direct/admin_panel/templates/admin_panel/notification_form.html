@@ -1,0 +1,10 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>Send Notification</h2>
+<form method="post" class="mt-4" style="max-width: 600px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Send</button>
+    <a href="{% url 'notification_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'admin_panel/base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 flex-grow-1">
+        <div class="card border-0 shadow-sm" style="border-radius: var(--radius-card);">
+            <div class="card-header bg-white border-0 pt-4 pb-2">
+                <h4 class="mb-0 fw-bold" style="color: var(--color-active);">
+                    Assign Staff to Office
+                </h4>
+                <p class="text-muted small mt-2">Select a registered user and assign them to manage an office.</p>
+            </div>
+
+            <div class="card-body px-4 pb-4">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Registered User</label>
+                        {{ form.user|add_class:"form-select" }}
+                        {% if form.user.errors %}
+                        <div class="text-danger small mt-1">{{ form.user.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Office Assignment</label>
+                        {{ form.office|add_class:"form-select" }}
+                        {% if form.office.errors %}
+                        <div class="text-danger small mt-1">{{ form.office.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4 form-check form-switch px-4 py-3 bg-light rounded-3 d-flex align-items-center">
+                        {{ form.is_active|add_class:"form-check-input ms-0 me-3 mt-0 fs-5" }}
+                        <label class="form-check-label fw-bold mb-0" for="{{ form.is_active.id_for_label }}">
+                            Active Status
+                            <div class="text-muted small fw-normal">Is this staff member currently active?</div>
+                        </label>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-5">
+                        <a href="{% url 'staff_list' %}" class="btn border-0 text-muted px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold shadow-sm">Assign Staff</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

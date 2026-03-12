@@ -1,0 +1,31 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Notifications</h2>
+    <a href="{% url 'notification_send' %}" class="btn btn-primary">Send Notification</a>
+</div>
+<table class="table table-striped table-bordered mt-2">
+    <thead class="table-dark">
+        <tr>
+            <th>Type</th>
+            <th>Title</th>
+            <th>Target User</th>
+            <th>Sent On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for notif in object_list %}
+        <tr>
+            <td><span class="badge bg-info text-dark">{{ notif.notification_type|title }}</span></td>
+            <td>{{ notif.title }}</td>
+            <td>{% if notif.target_user %}{{ notif.target_user.username }}{% else %}All Users{% endif %}</td>
+            <td>{{ notif.created_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No notifications found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

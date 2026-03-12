@@ -1,0 +1,22 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>Respond to Complaint</h2>
+
+<div class="card mt-3 mb-4">
+    <div class="card-header">
+        Complaint Details
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">{{ object.subject }}</h5>
+        <p class="card-text">{{ object.description }}</p>
+        <p class="text-muted small">Submitted by {{ object.user.username }} on {{ object.created_at }}</p>
+    </div>
+</div>
+
+<form method="post" class="mt-4" style="max-width: 600px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Update Complaint</button>
+    <a href="{% url 'complaint_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2 class="mb-4 fw-bold" style="color: var(--color-active);">Dashboard Overview</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-title text-muted text-uppercase fw-bold"
+                    style="font-size: 0.8rem; letter-spacing: 0.5px;">Total Users</h6>
+                <h2 class="card-text fw-bold" style="color: var(--color-active);">{{ total_users }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-title text-muted text-uppercase fw-bold"
+                    style="font-size: 0.8rem; letter-spacing: 0.5px;">Total Offices</h6>
+                <h2 class="card-text fw-bold" style="color: var(--color-active);">{{ total_offices }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="card-title text-muted text-uppercase fw-bold"
+                    style="font-size: 0.8rem; letter-spacing: 0.5px;">Appointments Today</h6>
+                <h2 class="card-text fw-bold" style="color: var(--color-active);">{{ total_appointments_today }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card mb-3 border-0" style="border-left: 4px solid var(--color-accent-pill) !important;">
+            <div class="card-body">
+                <h6 class="card-title text-muted text-uppercase fw-bold"
+                    style="font-size: 0.8rem; letter-spacing: 0.5px;">Pending Complaints</h6>
+                <h2 class="card-text fw-bold" style="color: var(--color-accent-pill);">{{ pending_complaints }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

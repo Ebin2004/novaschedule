@@ -1,0 +1,10 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<h2>{% if object %}Edit Service{% else %}Add Service{% endif %}</h2>
+<form method="post" class="mt-4" style="max-width: 600px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'service_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

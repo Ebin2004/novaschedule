@@ -1,0 +1,51 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<div class="card mt-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Office Details: {{ office.office_name }}</h4>
+        <span class="badge bg-{% if office.is_active %}success{% else %}danger{% endif %} text-uppercase px-3 py-2">
+            {% if office.is_active %}Active{% else %}Inactive{% endif %}
+        </span>
+    </div>
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p><strong>Office Code:</strong> <span class="text-primary">{{ office.office_code|default:"N/A"
+                        }}</span></p>
+                <p><strong>Address:</strong> {{ office.address|default:"N/A" }}</p>
+                <p><strong>District:</strong> {{ office.district|default:"N/A" }}</p>
+                <p><strong>State:</strong> {{ office.state|default:"N/A" }} - {{ office.pincode|default:"N/A" }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Contact Number:</strong> {{ office.contact_number|default:"N/A" }}</p>
+                <p><strong>Email:</strong> {{ office.email|default:"N/A" }}</p>
+                <p><strong>Timings:</strong>
+                    {% if office.opening_time and office.closing_time %}
+                    {{ office.opening_time|time:"H:i" }} to {{ office.closing_time|time:"H:i" }}
+                    {% else %}
+                    Not specified
+                    {% endif %}
+                </p>
+                <p><strong>Tokens/Day:</strong> {{ office.total_tokens_per_day }}
+                    <small class="text-muted">(Morning: {{ office.morning_token_limit }}, Evening: {{
+                        office.evening_token_limit }})</small>
+                </p>
+            </div>
+        </div>
+
+        <h5 class="mt-4 border-bottom pb-2 text-primary">Services Offered</h5>
+        <div class="d-flex flex-wrap gap-2">
+            {% for service in office.services.all %}
+            <span class="badge bg-info text-dark p-2 border border-secondary">{{ service.category_name }}</span>
+            {% empty %}
+            <p class="text-muted mb-0">No services currently assigned to this office.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card-footer bg-light text-end">
+        <a href="{% url 'office_edit' office.pk %}" class="btn btn-warning shadow-sm"><i
+                class="bi bi-pencil-square"></i> Edit</a>
+        <a href="{% url 'office_list' %}" class="btn btn-secondary shadow-sm">Back to List</a>
+    </div>
+</div>
+{% endblock %}

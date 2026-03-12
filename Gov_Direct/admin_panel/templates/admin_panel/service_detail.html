@@ -1,0 +1,34 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<div class="card mt-3">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Service Details: {{ service.category_name }}</h4>
+    </div>
+    <div class="card-body">
+        <p><strong>Description:</strong> {{ service.description }}</p>
+        <p><strong>Status:</strong> {% if service.is_active %}<span class="badge bg-success">Active</span>{% else
+            %}<span class="badge bg-danger">Inactive</span>{% endif %}</p>
+
+        <h5 class="mt-4 border-bottom pb-2">Offices Offering this Service</h5>
+        <ul class="list-group">
+            {% for office in service.offices.all %}
+            <li class="list-group-item">
+                <div class="fw-bold">{{ office.office_name }} {% if office.office_code %}({{ office.office_code }}){%
+                    endif %}</div>
+                <div class="text-muted small">
+                    Location: {{ office.address }}, {{ office.district }}, {{ office.state }} {{ office.pincode }}<br>
+                    Contact: {{ office.contact_number }} | {{ office.email }}<br>
+                    Timing: {{ office.opening_time|time:"H:i" }} - {{ office.closing_time|time:"H:i" }}
+                </div>
+            </li>
+            {% empty %}
+            <li class="list-group-item text-muted">No offices currently assigned to this service.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="card-footer text-end mt-4">
+        <a href="{% url 'service_edit' service.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'service_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access - Gov Direct</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepSlate: '#422006',
+                        horizonTeal: '#ca8a04',
+                        pulseAmber: '#eab308',
+                        softParchment: '#fefce8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary-deep: #422006;
+            --primary-light: #ca8a04;
+            --accent-amber: #eab308;
+            --bg-main: #fefce8;
+            --surface-glass: rgba(254, 252, 232, 0.85);
+            --border-subtle: #fef08a;
+            --radius-card: 16px;
+            --shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--primary-deep);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .glass-panel {
+            background: var(--surface-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .input-field {
+            background-color: white;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(74, 124, 146, 0.2);
+        }
+
+        .btn-submit {
+            background-color: var(--accent-amber);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem;
+            border-radius: 8px;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #d97706;
+            /* Darker amber */
+        }
+
+        .btn-submit:focus {
+            outline: 2px solid var(--primary-deep);
+            outline-offset: 2px;
+        }
+
+        /* Image Slider Styles */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(30, 41, 59, 0.4), rgba(30, 41, 59, 0.1));
+            z-index: 3;
+        }
+    </style>
+</head>
+
+<body class="flex w-full h-screen">
+
+    <!-- Left Content: Login Form -->
+    <main class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-softParchment relative z-10">
+        <div class="w-full max-w-md glass-panel p-10">
+            <!-- Header -->
+            <header class="mb-8 text-center">
+                <svg class="w-12 h-12 text-horizonTeal mx-auto mb-4" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                    </path>
+                </svg>
+                <h1 class="text-3xl font-bold text-deepSlate tracking-tight">Secure Access</h1>
+                <p class="text-sm text-gray-500 mt-2">Gov Direct Authorized Personnel Only</p>
+            </header>
+
+            <!-- Django Login Form -->
+            <form method="post" aria-label="Login form">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-md text-sm" role="alert">
+                    Please correct the errors below and try again. Usernames/passwords may be incorrect.
+                </div>
+                {% endif %}
+
+                <!-- Username -->
+                <div class="mb-5">
+                    <label for="id_username" class="block text-sm font-semibold text-deepSlate mb-2">Username or
+                        ID</label>
+                    <input type="text" name="username" id="id_username" class="input-field" required
+                        aria-required="true" placeholder="Enter your credentials">
+                </div>
+
+                <!-- Password -->
+                <div class="mb-6">
+                    <label for="id_password" class="block text-sm font-semibold text-deepSlate mb-2">Password</label>
+                    <input type="password" name="password" id="id_password" class="input-field" required
+                        aria-required="true" placeholder="••••••••">
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-submit">
+                    Authenticate
+                </button>
+            </form>
+
+            <footer class="mt-8 text-center text-xs text-gray-500">
+                <p>Protected by Gov Direct Security Systems.</p>
+                <p>&copy; 2026 Admin Portal.</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Right Content: Image Slider -->
+    <aside class="hidden lg:block lg:w-1/2 relative h-full">
+        <div class="slider-container" id="slider" aria-hidden="true">
+    <div class="slide-overlay"></div>
+
+    <div class="slide active"
+         style="background-image: url('{% static "admin_panel/images/slide1.png" %}');">
+    </div>
+
+    <div class="slide"
+         style="background-image: url('{% static "admin_panel/images/slide2.png" %}');">
+    </div>
+
+    <div class="slide"
+         style="background-image: url('{% static "admin_panel/images/slide3.png" %}');">
+    </div>
+</div>
+
+        <!-- Welcome Text over Images -->
+        <div class="absolute bottom-12 left-12 z-20 text-white max-w-lg">
+            <h2 class="text-4xl font-bold mb-3 drop-shadow-md">Welcome back.</h2>
+            <p class="text-lg opacity-90 drop-shadow-sm font-light">Centralized administration of all government
+                services, right at your fingertips. Maintaining transparency and oversight.</p>
+        </div>
+    </aside>
+
+    <!-- Slider Javascript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            const slideInterval = 5000; // 5 seconds
+
+            if (slides.length > 0) {
+                setInterval(() => {
+                    // Remove active class from current
+                    slides[currentSlide].classList.remove('active');
+
+                    // Increment and loop
+                    currentSlide = (currentSlide + 1) % slides.length;
+
+                    // Add active class to new
+                    slides[currentSlide].classList.add('active');
+                }, slideInterval);
+            }
+        });
+    </script>
+</body>
+
+</html>

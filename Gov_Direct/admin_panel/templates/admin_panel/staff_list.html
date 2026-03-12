@@ -1,0 +1,48 @@
+{% extends 'admin_panel/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color: var(--color-active);">Manage Office Staff</h2>
+    <a href="{% url 'staff_add' %}" class="btn btn-primary"><i class="bi bi-person-plus"></i> Assign New Staff</a>
+</div>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Assigned Office</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for staff in object_list %}
+            <tr>
+                <td class="fw-bold">{{ staff.user.username }}</td>
+                <td>
+                    {{ staff.office.office_name }}<br>
+                    <small class="text-muted">
+                        {{ staff.office.district|default:"No District" }} - {{ staff.office.state|default:"No State" }}
+                    </small>
+                </td>
+                <td>
+                    {% if staff.is_active %}
+                    <span class="badge bg-success bg-opacity-25 text-success rounded-pill px-3">Active</span>
+                    {% else %}
+                    <span class="badge bg-secondary bg-opacity-25 text-secondary rounded-pill px-3">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'staff_delete' staff.pk %}" class="btn btn-sm btn-outline-danger mx-1">Remove</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center py-4 text-muted">No staff members have been assigned to offices yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
